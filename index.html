@@ -45,7 +45,7 @@ footer{margin-top:40px;font-size:14px;color:var(--mu);border-top:1px solid var(-
 <p><b>Giras.</b> Para quien prefiera contar por salida del país, mostramos también el número de giras, que agrupa los destinos consecutivos de un mismo recorrido.</p>
 <p><b>Fechas y estatus.</b> La fecha es la del inicio del viaje al destino. “En curso” significa que el presidente ya llegó al destino y el viaje no ha concluido; “Anunciado” significa que el viaje fue confirmado pero aún no comienza.</p>
 <p><b>Fuentes.</b> Cada viaje indica el tipo de fuente. Para conocer la fuente exacta, usa el botón “Solicitar”, que abre un correo dirigido a nosotros. Pedimos que nos la soliciten para que quien use el dato dé el crédito correspondiente.</p></div>
-<footer><p>Base de datos creada y verificada por los periodistas Mario De Gracia Pérez (@mariodgex) y Yasser Yanez García (@x_yasserj). Contacto: <a href="mailto:reportesveritas@proton.me">reportesveritas@proton.me</a>. Última actualización: 2 de diciembre de 2026.</p></footer>
+<footer><p>Base de datos creada y verificada por los periodistas Mario De Gracia Pérez (@mariodgex) y Yasser Yanez García (@x_yasserj). Contacto: <a href="mailto:reportesveritas@proton.me">reportesveritas@proton.me</a>. Última actualización: 4 de diciembre de 2026.</p></footer>
 </main><script>
 /* DATOS: una fila por viaje = [n.º de viaje, n.º de gira, fecha AAAA-MM-DD, país, ciudad, motivo, estatus, tipo de fuente].
    Para cerrar un viaje en curso, cambia "En curso" por "Concluido" en su fila (conserva las comillas). */
@@ -83,7 +83,7 @@ const D=[
 [31,30,"2026-10-01","Vietnam","","“Atraer inversiones”","Concluido","Comunicado oficial"],
 [32,30,"2026-10-04","Singapur","","“Atraer inversiones”","Concluido","Comunicado oficial"],
 [33,31,"2026-11-19","República Dominicana","","World Governments Summit (WGS)","Concluido","Comunicado oficial"],
-[34,32,"2026-11-29","Inglaterra","","Audiencia con el rey Carlos III","En curso","Comunicado oficial"]
+[34,32,"2026-11-29","Inglaterra","","Audiencia con el rey Carlos III","Concluido","Comunicado oficial"]
 ];const M=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const $=id=>document.getElementById(id);const yr=r=>r[2].slice(0,4);
 const fd=s=>{const[a,b,c]=s.split("-");return +c+" "+M[+b-1].slice(0,3)+" "+a};
@@ -104,7 +104,6 @@ const AVISOS=[
 {t:"Informe de ejecución presupuestaria del Ministerio de la Presidencia (ANTAI): gastos en viáticos y transporte al exterior, sin desglose por viaje. Ver informe",u:"https://monitoreo.antai.gob.pa/transparencia/43/10-2026/entregas/1018"}
 ];
 const cur=D.filter(r=>r[6]=="En curso"),it=[];
-if(cur.length)it.push("<span>Nueva actualización: "+(cur.length==1?"viaje a "+cur[0][3]+" en curso":"viajes en curso: "+cur.map(r=>r[3]).join(", "))+"</span>");
 AVISOS.forEach(x=>it.push('<span><a href="'+x.u+'" target="_blank" rel="noopener">'+x.t+'</a></span>'));
 if(it.length){const k=Math.ceil(6/it.length);let hf="";for(let i=0;i<k;i++)hf+=it.map(s=>i?s.replace("<span>",'<span class="d">'):s).join("");$("tkt").innerHTML=hf+hf.replace(/<span>/g,'<span class="d">');$("tkt").style.animationDuration=Math.max(24,Math.round($("tkt").scrollWidth/2/50))+"s";$("tk").hidden=false}["fy","fp","fs"].forEach(i=>$(i).addEventListener("change",draw));draw();
 </script></body></html>
