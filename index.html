@@ -102,9 +102,10 @@ const subj=encodeURIComponent("Solicitud de fuente: viaje n.º "+r[0]+" ("+r[3]+
 const body=encodeURIComponent("Hola, quisiera conocer la fuente del viaje n.º "+r[0]+" del Observatorio de viajes presidenciales. Daré el crédito correspondiente.");
 return`<tr${G[r[1]]>1?' class="g"':''}><td>${r[0]}</td><td>${fd(r[2])}</td><td>${r[4]?r[4]+", ":""}${r[3]}</td><td>${r[5]}</td><td><span class="s ${r[6]=="Anunciado"||r[6]=="Programado"?"a":r[6]=="En curso"?"e":""}">${r[6]}</span></td><td>${r[7]}<br><a href="mailto:reportesveritas@proton.me?subject=${subj}&body=${body}">Solicitar</a></td></tr>`}).join("")}
 const AVISOS=[
-{t:"¡Nuevo viaje!: Mulino irá a ver a Trump a Mar-A-Lago el 29 de diciembre para cena del Escudo de las Américas"};
+{t:"Presidencia confirmó que el presidente Mulino viajará el 29 de diciembre a Florida para participar en el encuentro del Escudo de las Américas, convocado por Donald Trump. Según el presidente de Ecuador, Daniel Noboa, será una cena en Mar-a-Lago."}
+];
 const cur=D.filter(r=>r[6]=="En curso"),it=[];
 if(cur.length)it.push("<span>Nueva actualización: "+(cur.length==1?"viaje a "+cur[0][3]+" en curso":"viajes en curso: "+cur.map(r=>r[3]).join(", "))+"</span>");
 AVISOS.forEach(x=>it.push("<span>"+(x.u?'<a href="'+x.u+'" target="_blank" rel="noopener">'+x.t+"</a>":x.t)+"</span>"));
-if(it.length){const k=Math.ceil(6/it.length);let hf="";for(let i=0;i<k;i++)hf+=it.map(s=>i?s.replace("<span>",'<span class="d">'):s).join("");$("tkt").innerHTML=hf+hf.replace(/<span>/g,'<span class="d">');$("tkt").style.animationDuration=Math.max(36,Math.round($("tkt").scrollWidth/2/33))+"s";$("tk").hidden=false}["fy","fp","fs"].forEach(i=>$(i).addEventListener("change",draw));draw();
+if(it.length){const k=Math.ceil(6/it.length);let hf="";for(let i=0;i<k;i++)hf+=it.map(s=>i?s.replace("<span>",'<span class="d">'):s).join("");$("tkt").innerHTML=hf+hf.replace(/<span>/g,'<span class="d">');$("tkt").style.animationDuration=Math.max(60,Math.round($("tkt").scrollWidth/2/20))+"s";$("tk").hidden=false}["fy","fp","fs"].forEach(i=>$(i).addEventListener("change",draw));draw();
 </script></body></html>
