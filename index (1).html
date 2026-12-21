@@ -102,7 +102,7 @@ const subj=encodeURIComponent("Solicitud de fuente: viaje n.º "+r[0]+" ("+r[3]+
 const body=encodeURIComponent("Hola, quisiera conocer la fuente del viaje n.º "+r[0]+" del Observatorio de viajes presidenciales. Daré el crédito correspondiente.");
 return`<tr${G[r[1]]>1?' class="g"':''}><td>${r[0]}</td><td>${fd(r[2])}</td><td>${r[4]?r[4]+", ":""}${r[3]}</td><td>${r[5]}</td><td><span class="s ${r[6]=="Anunciado"||r[6]=="Programado"?"a":r[6]=="En curso"?"e":""}">${r[6]}</span></td><td>${r[7]}<br><a href="mailto:reportesveritas@proton.me?subject=${subj}&body=${body}">Solicitar</a></td></tr>`}).join("")}
 const AVISOS=[
-{t:"Donald Trump convocó a los países del Escudo de las Américas a una cena en su club Mar-a-Lago, según el presidente ecuatoriano Daniel Noboa. Se proyecta que el presidente Mulino viaje a dicha cena en Florida, EE.UU."}
+{t:"¡Nuevo viaje!: Mulino irá a ver a Trump a Mar-A-Lago el 29 de diciembre para cena del Escudo de las Américas"}
 ];
 const cur=D.filter(r=>r[6]=="En curso"),it=[];
 if(cur.length)it.push("<span>Nueva actualización: "+(cur.length==1?"viaje a "+cur[0][3]+" en curso":"viajes en curso: "+cur.map(r=>r[3]).join(", "))+"</span>");
