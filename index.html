@@ -108,4 +108,4 @@ const cur=D.filter(r=>r[6]=="En curso"),it=[];
 if(cur.length)it.push("<span>Nueva actualización: "+(cur.length==1?"viaje a "+cur[0][3]+" en curso":"viajes en curso: "+cur.map(r=>r[3]).join(", "))+"</span>");
 AVISOS.forEach(x=>it.push("<span>"+(x.u?'<a href="'+x.u+'" target="_blank" rel="noopener">'+x.t+"</a>":x.t)+"</span>"));
 if(it.length){const k=Math.ceil(6/it.length);let hf="";for(let i=0;i<k;i++)hf+=it.map(s=>i?s.replace("<span>",'<span class="d">'):s).join("");$("tkt").innerHTML=hf+hf.replace(/<span>/g,'<span class="d">');$("tkt").style.animationDuration=Math.max(60,Math.round($("tkt").scrollWidth/2/20))+"s";$("tk").hidden=false}["fy","fp","fs"].forEach(i=>$(i).addEventListener("change",draw));draw();
-</script></body></html>
+</script></script data-goatcounter="https://evidenteveritas.goatcounter.com/count"async src="//gc.zgo.at/count.js"></script></body></html>
