@@ -45,7 +45,7 @@ footer{margin-top:40px;font-size:14px;color:var(--mu);border-top:1px solid var(-
 <p><b>Giras.</b> Para quien prefiera contar por salida del país, mostramos también el número de giras, que agrupa los destinos consecutivos de un mismo recorrido.</p>
 <p><b>Fechas y estatus.</b> La fecha es la del inicio del viaje al destino. “En curso” significa que el presidente ya llegó al destino y el viaje no ha concluido; “Anunciado” o “Programado” significa que el viaje fue confirmado pero aún no comienza; esos viajes no se suman a los conteos.</p>
 <p><b>Fuentes.</b> Cada viaje indica el tipo de fuente. Para conocer la fuente exacta, usa el botón “Solicitar”, que abre un correo dirigido a nosotros. Pedimos que nos la soliciten para que quien use el dato dé el crédito correspondiente.</p></div>
-<h2>Información financiera sobre viajes</h2><div class="meth"><p>El informe de ejecución presupuestaria del Ministerio de la Presidencia, publicado en la plataforma de monitoreo de transparencia de la ANTAI, registra gastos en viáticos y transporte al exterior. Presenta cifras generales, sin desglose por viaje.</p><p><a href="https://monitoreo.antai.gob.pa/transparencia/43/10-2026/entregas/1018" target="_blank" rel="noopener">Ver el informe en la plataforma de la ANTAI</a></p></div><footer><p>Base de datos creada y verificada por los periodistas Mario De Gracia Pérez (@mariodgex) y Yasser Yanez García (@x_yasserj). Contacto: <a href="mailto:reportesveritas@proton.me">reportesveritas@proton.me</a>. Última actualización: 21 de diciembre de 2026.</p></footer>
+<h2>Información financiera sobre viajes</h2><div class="meth"><p>El informe de ejecución presupuestaria del Ministerio de la Presidencia, publicado en la plataforma de monitoreo de transparencia de la ANTAI, registra gastos en viáticos y transporte al exterior. Presenta cifras generales, sin desglose por viaje.</p><p><a href="https://monitoreo.antai.gob.pa/transparencia/43/10-2026/entregas/1018" target="_blank" rel="noopener">Ver el informe en la plataforma de la ANTAI</a></p></div><footer><p>Base de datos creada y verificada por los periodistas Mario De Gracia Pérez (@mariodgex) y Yasser Yanez García (@x_yasserj). Contacto: <a href="mailto:reportesveritas@proton.me">reportesveritas@proton.me</a>. Última actualización: 29 de diciembre de 2026.</p></footer>
 </main><script>
 /* DATOS: una fila por viaje = [n.º de viaje, n.º de gira, fecha AAAA-MM-DD, país, ciudad, motivo, estatus, tipo de fuente].
    Para cerrar un viaje en curso, cambia "En curso" por "Concluido" en su fila (conserva las comillas). */
@@ -71,7 +71,7 @@ const D=[
 [19,18,"2025-12-19","Brasil","","LXVII Cumbre del Mercosur","Concluido","Comunicado oficial"],
 [20,19,"2026-01-16","Paraguay","","Firma del acuerdo Mercosur-UE","Concluido","Comunicado oficial"],
 [21,20,"2026-01-18","Suiza","","Foro Económico Mundial","Concluido","Comunicado oficial"],
-[22,21,"2026-03-06","Estados Unidos","Florida","Cumbre del Escudo de las Américas con Donald Trump","Concluido","Medios de comunicación"],
+[22,21,"2026-03-06","Estados Unidos","Miami","Cumbre del Escudo de las Américas con Donald Trump","Concluido","Medios de comunicación"],
 [23,22,"2026-03-10","Chile","","Toma de posesión de José Antonio Kast","Concluido","Comunicado oficial"],
 [24,23,"2026-05-08","Costa Rica","","Toma de posesión de Laura Fernández","Concluido","Comunicado oficial"],
 [25,24,"2026-06-01","Grecia","","Feria de Posidonia","Concluido","Comunicado oficial"],
@@ -84,7 +84,7 @@ const D=[
 [32,30,"2026-10-04","Singapur","","“Atraer inversiones”","Concluido","Comunicado oficial"],
 [33,31,"2026-11-19","República Dominicana","","World Governments Summit (WGS)","Concluido","Comunicado oficial"],
 [34,32,"2026-11-29","Inglaterra","","Audiencia con el rey Carlos III","Concluido","Comunicado oficial"],
-[35,33,"2026-12-29","Estados Unidos","Florida","Cena-reunión, Escudo de las Américas","Programado","Medios de comunicación"]
+[35,33,"2026-12-29","Estados Unidos","Florida","Cena-reunión, Escudo de las Américas","Concluido","Medios de comunicación"]
 ];const M=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const $=id=>document.getElementById(id);const yr=r=>r[2].slice(0,4);
 const fd=s=>{const[a,b,c]=s.split("-");return +c+" "+M[+b-1].slice(0,3)+" "+a};
@@ -102,7 +102,6 @@ const subj=encodeURIComponent("Solicitud de fuente: viaje n.º "+r[0]+" ("+r[3]+
 const body=encodeURIComponent("Hola, quisiera conocer la fuente del viaje n.º "+r[0]+" del Observatorio de viajes presidenciales. Daré el crédito correspondiente.");
 return`<tr${G[r[1]]>1?' class="g"':''}><td>${r[0]}</td><td>${fd(r[2])}</td><td>${r[4]?r[4]+", ":""}${r[3]}</td><td>${r[5]}</td><td><span class="s ${r[6]=="Anunciado"||r[6]=="Programado"?"a":r[6]=="En curso"?"e":""}">${r[6]}</span></td><td>${r[7]}<br><a href="mailto:reportesveritas@proton.me?subject=${subj}&body=${body}">Solicitar</a></td></tr>`}).join("")}
 const AVISOS=[
-{t:"Presidencia confirmó que el presidente Mulino viajará el 29 de diciembre a Florida para participar en el encuentro del Escudo de las Américas, convocado por Donald Trump. Según el presidente de Ecuador, Daniel Noboa, será una cena en Mar-a-Lago."}
 ];
 const cur=D.filter(r=>r[6]=="En curso"),it=[];
 if(cur.length)it.push("<span>Nueva actualización: "+(cur.length==1?"viaje a "+cur[0][3]+" en curso":"viajes en curso: "+cur.map(r=>r[3]).join(", "))+"</span>");
